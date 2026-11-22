@@ -1,0 +1,93 @@
+/* The New task dialog. A native <dialog>: the browser supplies the focus trap, the
+   inert page behind it, and Escape. */
+
+.modal {
+  width: min(480px, calc(100vw - 2 * var(--space-4)));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 48px rgb(27 33 48 / 0.24);
+}
+
+.modal::backdrop {
+  background: rgb(27 33 48 / 0.35);
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.modal__title {
+  font-size: var(--text-xl);
+}
+
+/* Expertise and priority side by side. */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.modal__buttons {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+/* ---- Roster upload ---------------------------------------------------------- */
+
+/* Wider than New task: a change list reads as sentences, not fields. */
+.modal--roster {
+  width: min(560px, calc(100vw - 2 * var(--space-4)));
+}
+
+.roster__file {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* One entry per contributor (or per problem); scrolls inside the dialog when long. */
+.roster__list {
+  max-height: 46vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  list-style: none;
+}
+
+.roster__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.roster__item:first-child {
+  border-top: 0;
+}
+
+.roster__name {
+  font-weight: 600;
+}
+
+.roster__line {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.roster__hint {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}

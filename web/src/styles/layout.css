@@ -1,0 +1,229 @@
+/*
+ * The app shell: a header, an optional connection banner, and a workspace that fills
+ * the rest of the window. The workspace scrolls on its own, so the header stays put
+ * and the drawer is always exactly as tall as the space below it — whatever height
+ * the header wraps to.
+ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app__workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  /* A flex child will not shrink below its content, and so never scroll, without this. */
+  min-height: 0;
+}
+
+.app__scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.app__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-width);
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4);
+}
+
+/* Named as a container so queue rows can adapt to the width this column really has. */
+.app__main {
+  min-width: 0;
+  container: queue / inline-size;
+}
+
+.app__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Below the supported width the side column moves under the queue instead of squeezing it. */
+@media (max-width: 1099px) {
+  .app__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Header ----------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.header__name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Pushed to the right edge; wraps to its own line when the header runs out of room. */
+.header__tools {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin-left: auto;
+}
+
+.connection {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.connection__dot {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 50%;
+}
+
+/* Solid when the stream is open; a hollow ring whenever it is not. */
+.connection--live .connection__dot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.connection--reconnecting {
+  color: var(--attention);
+  font-weight: 600;
+}
+
+.connection--reconnecting .connection__dot {
+  border-color: var(--attention);
+}
+
+.counters {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.counter {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.counter__label {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.counter__count {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.counter--raised .counter__label,
+.counter--raised .counter__count {
+  color: var(--attention);
+}
+
+/* ---- Simulation selector (header) -------------------------------------------- */
+
+.scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px var(--space-2) 5px;
+}
+
+.scenario__label {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.scenario__select {
+  /* The option labels are long; the closed control truncates, the open list does not. */
+  width: 250px;
+  padding: 1px 4px;
+  border: 1px solid var(--simulation-line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+
+/*
+ * A scripted engine is not what a real desk would see, so the box stops being quiet:
+ * a full-strength outline, a filled SCRIPTED chip, and the chosen script in bold.
+ */
+.sim-box--scripted {
+  border-color: var(--simulation);
+}
+
+.scenario__scripted {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--simulation);
+  color: var(--surface);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sim-box--scripted .scenario__select {
+  border-color: var(--simulation);
+  font-weight: 600;
+}
+
+/* ---- Connection banner ------------------------------------------------------- */
+
+.connection-banner {
+  padding: 3px var(--space-4);
+  border-bottom: 1px solid var(--attention-line);
+  background: var(--attention-tint);
+  color: var(--attention);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* The live region is always in the page so its text is announced; it only takes up
+   room while it has something to say. */
+.connection-banner:empty {
+  display: none;
+}
+
+/* ---- Side panels ------------------------------------------------------------- */
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel__title {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.panel__empty {
+  padding: var(--space-3);
+  color: var(--ink-muted);
+}

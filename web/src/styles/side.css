@@ -1,0 +1,281 @@
+/* The side column: who is available and what they hold, and what just happened. */
+
+/* ---- Contributors ----------------------------------------------------------- */
+
+.contributor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.contributor:first-child {
+  border-top: 0;
+}
+
+.contributor__head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contributor__name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unavailable only gates new offers, so the name dims but the tasks held stay readable. */
+.contributor--unavailable .contributor__name {
+  color: var(--ink-faint);
+}
+
+.contributor__meta {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.contributor__load {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.contributor__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contributor__task {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+}
+
+.contributor__task-link {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contributor__task-status {
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+}
+
+/* ---- Expertise editor ------------------------------------------------------- */
+
+.contributor__edit {
+  align-self: flex-start;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+}
+
+.contributor__edit:hover {
+  color: var(--ink);
+}
+
+.expertise-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expertise-edit__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/*
+ * A product control, so it is drawn solid: a firm outline when off, filled with ink when
+ * on — the same "on is ink" as the availability switch. Never dashed: dashed outlines
+ * on this screen mean the Simulation rig.
+ */
+.chip {
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.chip--on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The last remaining area: still legible, plainly not clickable. */
+.chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* A save is in flight; clicks are ignored until the chips show the saved state. */
+.expertise-edit__chips[aria-busy='true'] .chip:not(:disabled) {
+  cursor: progress;
+}
+
+.expertise-edit__note {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+/* ---- Availability switch ---------------------------------------------------- */
+
+/*
+ * A real checkbox, stretched invisibly over a drawn track: the browser keeps handling
+ * the click, the keyboard and the focus ring, and the track only shows the state.
+ */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch__input:disabled {
+  cursor: progress;
+}
+
+.switch__track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--line-strong);
+  transition: background 120ms ease;
+}
+
+.switch__track::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  content: '';
+  transition: transform 120ms ease;
+}
+
+/* On is ink, not green: green means "assigned" on this screen and nothing else. */
+.switch__input:checked + .switch__track {
+  background: var(--ink);
+}
+
+.switch__input:checked + .switch__track::after {
+  transform: translateX(12px);
+}
+
+/* The input itself is invisible, so its focus ring is drawn on the track. */
+.switch__input:focus-visible + .switch__track {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.switch__state {
+  width: 66px;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+/* ---- Activity --------------------------------------------------------------- */
+
+.activity {
+  /* The feed is the newest slice of an endless log; it scrolls inside its panel. */
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.activity__entry {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: 5px var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.activity__entry:first-child {
+  border-top: 0;
+}
+
+.activity__time {
+  color: var(--ink-faint);
+}
+
+.activity__message {
+  /* Server messages can quote long free text; let it wrap anywhere rather than overflow. */
+  overflow-wrap: anywhere;
+}
+
+.activity__ref {
+  color: var(--ink-muted);
+}
+
+/* ---- Roster tools in the Contributors header -------------------------------- */
+
+.panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  padding-right: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* The header draws the rule now, across the title and the tools together. */
+.panel__header .panel__title {
+  border-bottom: 0;
+}
+
+.panel__tools {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* "Download CSV" is a link wearing the button's clothes. */
+.panel__tools a.button {
+  display: inline-block;
+  text-decoration: none;
+}

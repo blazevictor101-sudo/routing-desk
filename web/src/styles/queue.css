@@ -1,0 +1,208 @@
+/* The queue: four sections of dense rows — one line each where there is room, two where there is not. */
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.queue-section {
+  /* On a window too narrow for a row, the section scrolls sideways instead of breaking. */
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.queue-section__header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.queue-section__title {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.queue-section__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* The section the operator is here for is the only one whose heading carries colour. */
+.queue-section--attention .queue-section__title {
+  color: var(--attention);
+}
+
+.queue-section--attention .queue-section__count {
+  background: var(--attention-tint);
+  color: var(--attention);
+}
+
+.queue-section__empty {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  color: var(--ink-faint);
+}
+
+/* ---- Row -------------------------------------------------------------------- */
+
+/*
+ * Every row is its own grid with the same named tracks, so columns line up down the
+ * whole queue without a table:
+ *   priority · id · title · expertise · status · age · action
+ * The action track is reserved in every section, although only Needs-attention rows
+ * fill it: otherwise the columns would sit at different positions from one section to
+ * the next.
+ */
+.task-row {
+  display: grid;
+  grid-template-columns: 44px 48px minmax(0, 1fr) 100px minmax(0, 1.5fr) 52px 108px;
+  grid-template-areas: 'priority ref title expertise status age action';
+  gap: 2px 10px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+/*
+ * One line needs about 1240px to show a full title and a full status sentence side by
+ * side. With less — a laptop-sized window, or the drawer docked beside the queue — the
+ * row takes two lines instead of cutting both short: the title above, expertise and
+ * status below. A container query, because the room a row has depends on the queue
+ * column's width, not the window's. The min-width is what the fixed tracks, gaps and
+ * padding need.
+ */
+@container queue (max-width: 1239px) {
+  .task-row {
+    grid-template-columns: 44px 48px 100px minmax(0, 1fr) 52px 108px;
+    grid-template-areas:
+      'priority ref title     title  age action'
+      'priority ref expertise status age action';
+    min-width: 600px;
+    padding-block: 6px;
+  }
+}
+
+.task-row:hover {
+  background: var(--canvas);
+}
+
+/* The task shown in the drawer. */
+.task-row--open,
+.task-row--open:hover {
+  background: var(--hover);
+}
+
+/* High priority is unmistakable twice over: the red marker and a red edge on the row. */
+.task-row--high {
+  box-shadow: inset 3px 0 0 var(--priority-high);
+}
+
+.task-row__priority {
+  grid-area: priority;
+}
+
+.task-row__ref {
+  grid-area: ref;
+  color: var(--ink-muted);
+}
+
+/* A button, so the row is reachable by keyboard — but it reads as the row's title. */
+.task-row__title {
+  grid-area: title;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.task-row__expertise {
+  grid-area: expertise;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.task-row__age {
+  grid-area: age;
+  color: var(--ink-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.task-row__action {
+  grid-area: action;
+  justify-self: end;
+}
+
+/* ---- Status cell ------------------------------------------------------------ */
+
+.status-cell {
+  display: flex;
+  flex-direction: column;
+  grid-area: status;
+  gap: 3px;
+  min-width: 0;
+}
+
+.status-cell__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-cell--attention .status-cell__text {
+  color: var(--attention);
+}
+
+.status-cell--routing .status-cell__text {
+  color: var(--routing);
+}
+
+.status-cell--offered .status-cell__text {
+  color: var(--offered);
+}
+
+.status-cell--assigned .status-cell__text {
+  color: var(--assigned);
+}
+
+.status-cell--neutral .status-cell__text {
+  color: var(--ink-muted);
+}
+
+/*
+ * How far a routing request is through the engine's usual window. It exists only
+ * inside the window: past it, there is no expectation left to draw.
+ */
+.meter {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--routing-tint);
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--routing);
+  /* The clock ticks once a second; easing across that second makes the fill glide. */
+  transition: width 1s linear;
+}

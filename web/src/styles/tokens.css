@@ -1,0 +1,58 @@
+/*
+ * Design tokens. Every colour, size and space used anywhere else comes from here.
+ *
+ * Colour carries meaning and nothing else: one accent per kind of waiting (attention,
+ * routing, offered, assigned), one for the simulation rig, red for high priority only,
+ * and neutrals for everything that is just structure.
+ */
+:root {
+  /* No web fonts: the platform's own UI face, and its monospace for task ids. */
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 17px;
+
+  /* Neutrals */
+  --ink: #1b2130;
+  --ink-muted: #586174;
+  --ink-faint: #8a93a5;
+  --surface: #ffffff;
+  --canvas: #f4f5f7;
+  --hover: #eef0f4;
+  --line: #e1e4ea;
+  --line-strong: #c6ccd7;
+
+  /* Meaning. Each accent is dark enough to be read as text on white and on its tint. */
+  --attention: #9a5200;
+  --attention-tint: #fdf4e1;
+  --attention-line: #e8c27a;
+  --routing: #1d5bc9;
+  --routing-tint: #e8effb;
+  --offered: #6a3fc0;
+  --offered-tint: #f0eafa;
+  --assigned: #1a743a;
+  --assigned-tint: #e4f2e8;
+  --priority-high: #c22a1b;
+
+  /* The test rig, never the product. */
+  --simulation: #0d6570;
+  --simulation-tint: #ecf5f6;
+  --simulation-line: #62a7b0;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  --radius: 6px;
+  --radius-small: 4px;
+
+  --side-width: 300px;
+  --drawer-width: 520px;
+  --drawer-shadow: -10px 0 28px rgb(27 33 48 / 0.14);
+}
